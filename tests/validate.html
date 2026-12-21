@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>EMT 5203 Validation</title></head>
+<body>
+  <h1>Validation Results</h1>
+  <div id="results"></div>
+  <script type="module">
+    import { analyzeStress } from "../src/stress.js";
+    import { analyzeRosette } from "../src/rosette.js";
+
+    const tolerance = 0.01;
+    const cases = [];
+    const close = (actual, expected) => Math.abs(actual - expected) <= tolerance;
+
+    const s1 = analyzeStress(80, 20, 40, 45);
+    cases.push(["S1 σ1", close(s1.sigma1, 100), s1.sigma1, 100]);
+    cases.push(["S1 σ2", close(s1.sigma2, 0), s1.sigma2, 0]);
+    cases.push(["S1 θp1", close(s1.thetaP1 * 180 / Math.PI, 26.565), s1.thetaP1 * 180 / Math.PI, 26.565]);
+    cases.push(["S1 σx′", close(s1.sxPrime, 90), s1.sxPrime, 90]);
+    cases.push(["S1 invariant", s1.invariantError < 1e-10, s1.invariantError, 0]);
+
+    const s2 = analyzeStress(-60, 20, -30, 135);
+    cases.push(["S2 σ1", close(s2.sigma1, 30), s2.sigma1, 30]);
+    cases.push(["S2 σ2", close(s2.sigma2, -70), s2.sigma2, -70]);
+    cases.push(["S2 σx′", close(s2.sxPrime, 10), s2.sxPrime, 10]);
+    cases.push(["S2 τx′y′", close(s2.txyPrime, -40), s2.txyPrime, -40]);
+
+    const s3 = analyzeStress(50, 50, 0, 30);
+    cases.push(["S3 hydrostatic", close(s3.radius, 0), s3.radius, 0]);
+
+    const r1 = analyzeRosette("rectangular", 400, 500, -200, 200, 0.25);
+    cases.push(["R1 ε1", close(r1.epsilon1, 600), r1.epsilon1, 600]);
+    cases.push(["R1 ε2", close(r1.epsilon2, -400), r1.epsilon2, -400]);
+    cases.push(["R1 σ1", close(r1.sigma1, 106.67), r1.sigma1, 106.67]);
+
+    const d1 = analyzeRosette("delta", 300, 300, -300, 200, 0.25);
+    cases.push(["D1 γxy", close(d1.gamma, 692.8203), d1.gamma, 692.8203]);
+    cases.push(["D1 ε1", close(d1.epsilon1, 500), d1.epsilon1, 500]);
+    cases.push(["D1 σ1", close(d1.sigma1, 90.67), d1.sigma1, 90.67]);
+
+    let failed = 0;
+    document.getElementById("results").innerHTML = "<table border='1' cellpadding='6'><tr><th>Case</th><th>Result</th><th>Actual</th><th>Expected</th></tr>" + cases.map(([name, pass, actual, expected]) => {
+      if (!pass) failed++;
+      return `<tr><td>${name}</td><td>${pass ? "PASS" : "FAIL"}</td><td>${actual}</td><td>${expected}</td></tr>`;
+    }).join("") + `</table><p>${cases.length - failed}/${cases.length} passed</p>`;
+  </script>
+</body>
+</html>

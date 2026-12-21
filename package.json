@@ -1,0 +1,9 @@
+{
+  "name": "emt-5203-rosette-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "npx --yes http-server . -p 8080 -c-1",
+    "test:math": "node tests/math.test.js"
+  }
+}
