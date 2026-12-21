@@ -1,4 +1,4 @@
-const CACHE = "esa-rosette-v7";
+const CACHE = "esa-rosette-v8";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./manifest.json", "./icon.svg",
   "./src/app.js", "./src/stress.js", "./src/rosette.js",

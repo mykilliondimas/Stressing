@@ -112,11 +112,11 @@ The browser fixture checks 23 calculation and rosette-rendering cases. Expected 
 
 Run the browser fixture using the local server. The Node.js math suite checks the numerical transformations and invalid material-property inputs.
 
-## GitHub Pages
+## Launch the application
 
-The static application is structured to be served from the repository root by GitHub Pages. The intended URL is `https://mykilliondimas.github.io/Stressing/`. The site is not currently published; GitHub returns a 404 until Pages is enabled and a deployment is made.
+[![Launch the app](https://img.shields.io/badge/Launch%20App-GitHub%20Pages-2ea44f?style=for-the-badge)](https://mykilliondimas.github.io/Stressing/)
 
-To publish, first push the approved project files to the repository. Then open the repository's **Settings → Pages**, select **Deploy from a branch**, choose `main` and the root (`/`) folder, and save. After the deployment completes, test the URL in a private browser window and on a mobile device. HTTPS is required for service-worker and installable-app features.
+Open the published calculator in a modern desktop or mobile browser. It runs as a static website and requires no separate installation. Use the stress and rosette tabs to enter measurements, review live results, and inspect the calculation breakdowns.
 
 ## Project structure
 
