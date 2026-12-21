@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Minimal stress-circle mark used by the PWA manifest. -->
   <rect width="512" height="512" rx="96" fill="#12372a"/>
   <circle cx="256" cy="256" r="148" fill="none" stroke="#d4a72c" stroke-width="24"/>
   <line x1="108" y1="256" x2="404" y2="256" stroke="#f3f5f2" stroke-width="16"/>

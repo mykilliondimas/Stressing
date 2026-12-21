@@ -116,9 +116,11 @@ Run the browser fixture using the local server. The Node.js math suite checks th
 
 ## Launch the application
 
-Select the **Launch App** badge at the top of this README to open the calculator at [mykilliondimas.github.io/Stressing](https://mykilliondimas.github.io/Stressing/).
+[![Launch the app](https://img.shields.io/badge/Launch%20App-GitHub%20Pages-2ea44f?style=for-the-badge)](https://mykilliondimas.github.io/Stressing/)
 
-The application is intended to run as a static website in a modern browser. Its deployment workflow publishes the site; use the **Actions** tab to review workflow runs and deployment details. For local use or testing, follow the instructions in [Run locally](#run-locally).
+Open the published calculator in a modern desktop or mobile browser. It runs as a static website and requires no separate installation. Use the stress and rosette tabs to enter measurements, review live results, and inspect the calculation breakdowns.
+
+The deployment workflow publishes the site; use the **Actions** tab to review workflow runs and deployment details. For local use or testing, follow the instructions in [Run locally](#run-locally).
 
 ## Project structure
 
