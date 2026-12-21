@@ -8,10 +8,10 @@
 - IDE: Full Microsoft Visual Studio desktop
 
 ## Phase 1 - Setup and shell
-- [ ] Create public GitHub repository `Stressing`
-- [ ] Push the starter files and verify local and public Git visibility
+- [x] Create public GitHub repository `Stressing`
+- [x] Push the starter files and verify local and public Git visibility (`LocallyMade`, commit `67dbabd`)
 - [ ] Confirm zero console errors in a local browser
-- [ ] Build 2D Stress and Strain Rosette tabs
+- [x] Build 2D Stress and Strain Rosette tabs
 
 ## Phase 2 - Math engines
 - [ ] Verify stress formulas, atan2 quadrants, invariants, and edge cases
@@ -43,6 +43,5 @@
 - [ ] Prepare to explain every equation and visual convention
 
 ## Open items
-- GitHub repository owner/URL confirmation
-- Whether GitHub authentication is available in this environment
+- Merge or publish the pushed `LocallyMade` branch to `main` for the planned GitHub Pages setup
 - Final live GitHub Pages URL
