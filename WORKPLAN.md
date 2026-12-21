@@ -1,0 +1,48 @@
+# EMT 5203 Project Workplan
+
+## Decisions
+- Implementation path: Path A - Static Web (HTML/CSS/JavaScript/SVG)
+- Target submission date: 2026-12-22
+- Android/PWA: Include manifest and service worker
+- Repository: Create a separate public GitHub repository named `Stressing`
+- IDE: Full Microsoft Visual Studio desktop
+
+## Phase 1 - Setup and shell
+- [ ] Create public GitHub repository `Stressing`
+- [ ] Push the starter files and verify local and public Git visibility
+- [ ] Confirm zero console errors in a local browser
+- [ ] Build 2D Stress and Strain Rosette tabs
+
+## Phase 2 - Math engines
+- [ ] Verify stress formulas, atan2 quadrants, invariants, and edge cases
+- [ ] Verify rectangular and delta rosette formulas
+- [ ] Verify strain-to-stress conversion and input guards
+- [ ] Add browser validation fixtures for S1, S2, S3, R1, and D1
+
+## Phase 3 - Interactive graphics
+- [ ] Complete live stress Mohr circle
+- [ ] Complete rotated stress-element graphic
+- [ ] Synchronize slider, presets, numeric outputs, labels, units, and sign conventions
+
+## Phase 4 - Independent validation
+- [ ] Complete S1 and S2 hand calculations
+- [ ] Complete R1 and D1 hand calculations
+- [ ] Record expected, computed, percentage error, and pass/fail
+- [ ] Optional S3 and custom lab case
+
+## Phase 5 - Responsive deployment
+- [ ] Test desktop layout
+- [ ] Test Android mobile layout and PWA installation
+- [ ] Configure GitHub Pages
+- [ ] Test live URL in incognito and mobile browser
+
+## Phase 6 - Documentation and defense
+- [ ] Update README equations and assumptions
+- [ ] Remove personal data and credentials from files and Git history
+- [ ] Complete final viva checklist
+- [ ] Prepare to explain every equation and visual convention
+
+## Open items
+- GitHub repository owner/URL confirmation
+- Whether GitHub authentication is available in this environment
+- Final live GitHub Pages URL

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12372a">
+  <title>2D Stress & Strain Rosette Analysis</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>2D Stress &amp; Strain Rosette Analysis</h1>
+    <p>EMT 5203 Experimental Stress Analysis</p>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="Analysis type">
+      <button class="tab active" data-tab="stress" type="button">2D Stress</button>
+      <button class="tab" data-tab="rosette" type="button">Strain Rosette</button>
+    </nav>
+
+    <section id="stress" class="panel active">
+      <div class="input-grid">
+        <label>σx (MPa)<input id="sx" type="number" value="80" step="any"></label>
+        <label>σy (MPa)<input id="sy" type="number" value="20" step="any"></label>
+        <label>τxy (MPa)<input id="txy" type="number" value="40" step="any"></label>
+        <label>Plane θ (degrees CCW)<input id="stress-angle" type="range" min="-180" max="180" value="45"></label>
+        <output id="stress-angle-output">45°</output>
+      </div>
+      <div class="preset-row">
+        <button type="button" data-preset="S1">S1</button>
+        <button type="button" data-preset="S2">S2</button>
+        <button type="button" data-preset="S3">S3</button>
+      </div>
+      <div id="stress-error" class="error" role="alert"></div>
+      <div class="results" id="stress-results"></div>
+      <div class="visual-grid">
+        <svg id="mohr-stress" viewBox="0 0 600 420" role="img" aria-label="Stress Mohr circle"></svg>
+        <svg id="stress-element" viewBox="0 0 420 420" role="img" aria-label="Rotated stress element"></svg>
+      </div>
+    </section>
+
+    <section id="rosette" class="panel">
+      <fieldset>
+        <legend>Rosette type</legend>
+        <label><input type="radio" name="rosette-type" value="rectangular" checked> Rectangular (0°, 45°, 90°)</label>
+        <label><input type="radio" name="rosette-type" value="delta"> Delta (0°, 60°, 120°)</label>
+      </fieldset>
+      <div class="input-grid">
+        <label>εa (µε)<input id="ea" type="number" value="400" step="any"></label>
+        <label>εb (µε)<input id="eb" type="number" value="500" step="any"></label>
+        <label>εc (µε)<input id="ec" type="number" value="-200" step="any"></label>
+        <label>E (GPa)<input id="youngs" type="number" value="200" step="any"></label>
+        <label>ν (Poisson ratio)<input id="poisson" type="number" value="0.25" step="any"></label>
+      </div>
+      <div class="preset-row">
+        <button type="button" data-rosette-preset="R1">R1</button>
+        <button type="button" data-rosette-preset="D1">D1</button>
+      </div>
+      <div id="rosette-error" class="error" role="alert"></div>
+      <div class="results" id="rosette-results"></div>
+    </section>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
