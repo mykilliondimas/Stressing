@@ -1,5 +1,7 @@
 # Stress and Strain Rosette Analysis
 
+[![Launch the app](https://img.shields.io/badge/Launch%20App-GitHub%20Pages-2ea44f?style=for-the-badge)](https://mykilliondimas.github.io/Stressing/)
+
 A responsive educational calculator for two-dimensional plane stress and experimental strain-rosette analysis. The application is built with HTML, CSS, JavaScript modules, and SVG; it requires no server-side services, database, or runtime dependencies.
 
 ## Application
@@ -117,6 +119,8 @@ Run the browser fixture using the local server. The Node.js math suite checks th
 [![Launch the app](https://img.shields.io/badge/Launch%20App-GitHub%20Pages-2ea44f?style=for-the-badge)](https://mykilliondimas.github.io/Stressing/)
 
 Open the published calculator in a modern desktop or mobile browser. It runs as a static website and requires no separate installation. Use the stress and rosette tabs to enter measurements, review live results, and inspect the calculation breakdowns.
+
+The deployment workflow publishes the site; use the **Actions** tab to review workflow runs and deployment details. For local use or testing, follow the instructions in [Run locally](#run-locally).
 
 ## Project structure
 
