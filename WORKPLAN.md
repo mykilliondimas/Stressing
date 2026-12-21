@@ -4,8 +4,12 @@
 - Implementation path: Path A - Static Web (HTML/CSS/JavaScript/SVG)
 - Target submission date: 2026-12-22
 - Android/PWA: Include manifest and service worker
-- Repository: Create a separate public GitHub repository named `Stressing`
+- Repository: Public GitHub repository `mykilliondimas/Stressing`
 - IDE: Full Microsoft Visual Studio desktop
+
+## Progress
+
+**13% complete (3 of 23 milestones).** Calculated as checked milestones divided by all checklist items, rounded to the nearest whole percent. Optional milestones are included in the total.
 
 ## Phase 1 - Setup and shell
 - [x] Create public GitHub repository `Stressing`
