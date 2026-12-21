@@ -1,5 +1,7 @@
 # Stress and Strain Rosette Analysis
 
+[![Launch the app](https://img.shields.io/badge/Launch%20App-GitHub%20Pages-2ea44f?style=for-the-badge)](https://mykilliondimas.github.io/Stressing/)
+
 A responsive educational calculator for two-dimensional plane stress and experimental strain-rosette analysis. The application is built with HTML, CSS, JavaScript modules, and SVG; it requires no server-side services, database, or runtime dependencies.
 
 ## Application
@@ -112,11 +114,11 @@ The browser fixture checks 23 calculation and rosette-rendering cases. Expected 
 
 Run the browser fixture using the local server. The Node.js math suite checks the numerical transformations and invalid material-property inputs.
 
-## GitHub Pages
+## Launch the application
 
-The static application is structured to be served from the repository root by GitHub Pages. The intended URL is `https://mykilliondimas.github.io/Stressing/`. The site is not currently published; GitHub returns a 404 until Pages is enabled and a deployment is made.
+Select the **Launch App** badge at the top of this README to open the calculator at [mykilliondimas.github.io/Stressing](https://mykilliondimas.github.io/Stressing/).
 
-To publish, first push the approved project files to the repository. Then open the repository's **Settings → Pages**, select **Deploy from a branch**, choose `main` and the root (`/`) folder, and save. After the deployment completes, test the URL in a private browser window and on a mobile device. HTTPS is required for service-worker and installable-app features.
+The application is intended to run as a static website in a modern browser. Its deployment workflow publishes the site; use the **Actions** tab to review workflow runs and deployment details. For local use or testing, follow the instructions in [Run locally](#run-locally).
 
 ## Project structure
 
