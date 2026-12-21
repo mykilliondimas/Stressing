@@ -2,8 +2,16 @@
   "name": "2D Stress and Strain Rosette Analysis",
   "short_name": "Rosette Analysis",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f3f5f2",
   "theme_color": "#12372a",
-  "icons": []
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

@@ -5,36 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12372a">
   <title>2D Stress & Strain Rosette Analysis</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
-    <h1>2D Stress &amp; Strain Rosette Analysis</h1>
-    <p>EMT 5203 Experimental Stress Analysis</p>
+    <div class="header-copy">
+      <p class="course-label">EMT 5203 · Experimental Stress Analysis</p>
+      <h1>2D Stress &amp; Strain Rosette Calculator</h1>
+      <p>Enter measured values, review the live solution, and compare the validation presets.</p>
+    </div>
   </header>
 
   <main>
     <nav class="tabs" aria-label="Analysis type">
-      <button class="tab active" data-tab="stress" type="button">2D Stress</button>
-      <button class="tab" data-tab="rosette" type="button">Strain Rosette</button>
+      <button class="tab active" data-tab="stress" type="button" aria-selected="true">
+        <span>2D Stress</span><small>Principal stresses and transformed planes</small>
+      </button>
+      <button class="tab" data-tab="rosette" type="button" aria-selected="false">
+        <span>Strain Rosette</span><small>Rectangular or delta measurements</small>
+      </button>
     </nav>
 
     <section id="stress" class="panel active">
-      <div class="input-grid">
-        <label>σx (MPa)<input id="sx" type="number" value="80" step="any"></label>
-        <label>σy (MPa)<input id="sy" type="number" value="20" step="any"></label>
-        <label>τxy (MPa)<input id="txy" type="number" value="40" step="any"></label>
-        <label>Plane θ (degrees CCW)<input id="stress-angle" type="range" min="-180" max="180" value="45"></label>
-        <output id="stress-angle-output">45°</output>
+      <div class="workspace-grid">
+        <aside class="control-card">
+          <div class="section-heading">
+            <div><p class="eyebrow">Input</p><h2>Stress state</h2></div>
+            <button class="text-button" id="reset-stress" type="button">Reset</button>
+          </div>
+          <div class="input-grid">
+            <label>σx — normal stress (MPa)<input id="sx" type="number" value="80" step="any" inputmode="decimal"></label>
+            <label>σy — normal stress (MPa)<input id="sy" type="number" value="20" step="any" inputmode="decimal"></label>
+            <label>τxy — shear stress (MPa)<input id="txy" type="number" value="40" step="any" inputmode="decimal"></label>
+          </div>
+          <label class="range-label" for="stress-angle">
+            <span><b>Plane angle θ</b><output id="stress-angle-output">45° CCW</output></span>
+            <input id="stress-angle" type="range" min="-180" max="180" value="45" step="1">
+          </label>
+          <div class="preset-row">
+            <p>Validation presets</p>
+            <button type="button" data-preset="S1"><span>S1</span><small>80, 20, 40</small></button>
+            <button type="button" data-preset="S2"><span>S2</span><small>−60, 20, −30</small></button>
+            <button type="button" data-preset="S3"><span>S3</span><small>Hydrostatic</small></button>
+          </div>
+          <div id="stress-error" class="error" role="alert"></div>
+        </aside>
+        <div class="solution-column">
+          <div class="section-heading"><div><p class="eyebrow">Calculated output</p><h2>Stress results</h2></div><span class="live-badge">Live</span></div>
+          <div class="results" id="stress-results" aria-live="polite"></div>
+        </div>
       </div>
-      <div class="preset-row">
-        <button type="button" data-preset="S1">S1</button>
-        <button type="button" data-preset="S2">S2</button>
-        <button type="button" data-preset="S3">S3</button>
-      </div>
-      <div id="stress-error" class="error" role="alert"></div>
-      <div class="results" id="stress-results"></div>
+      <details class="explanation" open>
+        <summary>Calculation breakdown <span>Updates with your inputs</span></summary>
+        <ol id="stress-breakdown" class="calculation-steps" aria-live="polite"></ol>
+      </details>
+      <details class="symbol-guide">
+        <summary>Stress symbols and result labels</summary>
+        <dl>
+          <dt>σx, σy</dt><dd>Normal stresses on the original x- and y-oriented faces, in MPa.</dd>
+          <dt>τxy</dt><dd>Shear stress; positive τxy acts in +y on the +x face, in MPa.</dd>
+          <dt>θ</dt><dd>Counter-clockwise angle from the original x-axis to the plane being analysed.</dd>
+          <dt>σavg</dt><dd>Average normal stress and the horizontal centre of the Mohr circle.</dd>
+          <dt>R</dt><dd>Mohr-circle radius; also the maximum in-plane shear stress.</dd>
+          <dt>σ1, σ2</dt><dd>Maximum and minimum in-plane principal normal stresses.</dd>
+          <dt>θp1, θp2</dt><dd>Orientations of the principal planes; the two directions differ by 90°.</dd>
+          <dt>σx′, σy′, τx′y′</dt><dd>Normal and shear stress components on the axes rotated by θ. A prime means transformed/rotated.</dd>
+          <dt>Invariant check</dt><dd>Absolute difference between original and transformed normal-stress sums; should be approximately zero.</dd>
+        </dl>
+      </details>
       <div class="visual-grid">
         <svg id="mohr-stress" viewBox="0 0 600 420" role="img" aria-label="Stress Mohr circle"></svg>
         <svg id="stress-element" viewBox="0 0 420 420" role="img" aria-label="Rotated stress element"></svg>
@@ -42,27 +82,76 @@
     </section>
 
     <section id="rosette" class="panel">
-      <fieldset>
-        <legend>Rosette type</legend>
-        <label><input type="radio" name="rosette-type" value="rectangular" checked> Rectangular (0°, 45°, 90°)</label>
-        <label><input type="radio" name="rosette-type" value="delta"> Delta (0°, 60°, 120°)</label>
-      </fieldset>
-      <div class="input-grid">
-        <label>εa (µε)<input id="ea" type="number" value="400" step="any"></label>
-        <label>εb (µε)<input id="eb" type="number" value="500" step="any"></label>
-        <label>εc (µε)<input id="ec" type="number" value="-200" step="any"></label>
-        <label>E (GPa)<input id="youngs" type="number" value="200" step="any"></label>
-        <label>ν (Poisson ratio)<input id="poisson" type="number" value="0.25" step="any"></label>
+      <div class="workspace-grid">
+        <aside class="control-card">
+          <div class="section-heading">
+            <div><p class="eyebrow">Input</p><h2>Rosette data</h2></div>
+            <button class="text-button" id="reset-rosette" type="button">Reset</button>
+          </div>
+          <fieldset class="rosette-type">
+            <legend>Rosette type</legend>
+            <label><input type="radio" name="rosette-type" value="rectangular" checked><span><b>Rectangular</b><small>0°, 45°, 90°</small></span></label>
+            <label><input type="radio" name="rosette-type" value="delta"><span><b>Delta</b><small>0°, 60°, 120°</small></span></label>
+          </fieldset>
+          <div class="input-grid">
+            <label>εa — gauge A (µε)<input id="ea" type="number" value="400" step="any" inputmode="decimal"></label>
+            <label>εb — gauge B (µε)<input id="eb" type="number" value="500" step="any" inputmode="decimal"></label>
+            <label>εc — gauge C (µε)<input id="ec" type="number" value="-200" step="any" inputmode="decimal"></label>
+            <label>Young's modulus E (GPa)<input id="youngs" type="number" value="200" step="any" inputmode="decimal"></label>
+            <label>Poisson's ratio ν<input id="poisson" type="number" value="0.25" step="any" inputmode="decimal"></label>
+          </div>
+          <div class="preset-row rosette-presets">
+            <p>Validation presets</p>
+            <button type="button" data-rosette-preset="R1"><span>R1</span><small>Rectangular</small></button>
+            <button type="button" data-rosette-preset="D1"><span>D1</span><small>Delta</small></button>
+          </div>
+          <div id="rosette-error" class="error" role="alert"></div>
+        </aside>
+        <div class="solution-column">
+          <div class="section-heading"><div><p class="eyebrow">Calculated output</p><h2>Rosette results</h2></div><span class="live-badge">Live</span></div>
+          <div class="results" id="rosette-results" aria-live="polite"></div>
+        </div>
       </div>
-      <div class="preset-row">
-        <button type="button" data-rosette-preset="R1">R1</button>
-        <button type="button" data-rosette-preset="D1">D1</button>
-      </div>
-      <div id="rosette-error" class="error" role="alert"></div>
-      <div class="results" id="rosette-results"></div>
+      <details class="explanation" open>
+        <summary>Calculation breakdown <span>Updates with your inputs</span></summary>
+        <ol id="rosette-breakdown" class="calculation-steps" aria-live="polite"></ol>
+      </details>
+      <details class="symbol-guide">
+        <summary>Rosette symbols and result labels</summary>
+        <dl>
+          <dt>εa, εb, εc</dt><dd>Measured normal strain from gauges A, B, and C, in microstrain (µε).</dd>
+          <dt>εx, εy</dt><dd>Calculated normal strain in the specimen's x and y directions.</dd>
+          <dt>γxy</dt><dd>Engineering shear strain; it equals twice the tensor shear strain εxy.</dd>
+          <dt>εavg</dt><dd>Average of εx and εy.</dd>
+          <dt>Rε</dt><dd>Radius of the strain Mohr circle, using γxy/2 as its shear coordinate.</dd>
+          <dt>ε1, ε2</dt><dd>Maximum and minimum principal strains.</dd>
+          <dt>θp1</dt><dd>Counter-clockwise orientation of the maximum principal strain direction.</dd>
+          <dt>E</dt><dd>Young's modulus, entered in GPa; must be positive.</dd>
+          <dt>ν</dt><dd>Poisson's ratio; must satisfy −1 &lt; ν &lt; 0.5 for this model.</dd>
+          <dt>σ1, σ2</dt><dd>Principal stresses from isotropic, linear-elastic plane-stress conversion, in MPa.</dd>
+        </dl>
+      </details>
+      <figure class="rosette-visual">
+        <figcaption>
+          <span><b>Rosette layout</b><small>Gauge directions and measured readings</small></span>
+          <span class="live-badge">Live</span>
+        </figcaption>
+        <svg id="rosette-diagram" viewBox="0 0 440 300" role="img" aria-label="Strain rosette gauge directions and readings"></svg>
+      </figure>
     </section>
   </main>
 
+  <script>
+    if (location.protocol === "file:") {
+      document.addEventListener("DOMContentLoaded", () => {
+        const notice = document.createElement("div");
+        notice.setAttribute("role", "alert");
+        notice.style.cssText = "margin:1rem auto;max-width:1168px;padding:.8rem 1rem;border:1px solid #d4a72c;border-radius:.55rem;background:#fff7dc;color:#12372a;font-weight:700";
+        notice.textContent = "For the full interactive app, run a local server and open http://localhost:8080/. Direct file opening can block JavaScript modules.";
+        document.querySelector("main").prepend(notice);
+      });
+    }
+  </script>
   <script type="module" src="src/app.js"></script>
 </body>
 </html>

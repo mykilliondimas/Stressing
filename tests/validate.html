@@ -7,6 +7,7 @@
   <script type="module">
     import { analyzeStress } from "../src/stress.js";
     import { analyzeRosette } from "../src/rosette.js";
+    import { drawRosette } from "../src/rosetteSvg.js";
 
     const tolerance = 0.01;
     const cases = [];
@@ -22,7 +23,9 @@
     const s2 = analyzeStress(-60, 20, -30, 135);
     cases.push(["S2 σ1", close(s2.sigma1, 30), s2.sigma1, 30]);
     cases.push(["S2 σ2", close(s2.sigma2, -70), s2.sigma2, -70]);
+    cases.push(["S2 θp1", close(s2.thetaP1 * 180 / Math.PI, -71.565), s2.thetaP1 * 180 / Math.PI, -71.565]);
     cases.push(["S2 σx′", close(s2.sxPrime, 10), s2.sxPrime, 10]);
+    cases.push(["S2 σy′", close(s2.syPrime, -50), s2.syPrime, -50]);
     cases.push(["S2 τx′y′", close(s2.txyPrime, -40), s2.txyPrime, -40]);
 
     const s3 = analyzeStress(50, 50, 0, 30);
@@ -32,11 +35,25 @@
     cases.push(["R1 ε1", close(r1.epsilon1, 600), r1.epsilon1, 600]);
     cases.push(["R1 ε2", close(r1.epsilon2, -400), r1.epsilon2, -400]);
     cases.push(["R1 σ1", close(r1.sigma1, 106.67), r1.sigma1, 106.67]);
+    cases.push(["R1 σ2", close(r1.sigma2, -53.33), r1.sigma2, -53.33]);
 
     const d1 = analyzeRosette("delta", 300, 300, -300, 200, 0.25);
     cases.push(["D1 γxy", close(d1.gamma, 692.8203), d1.gamma, 692.8203]);
     cases.push(["D1 ε1", close(d1.epsilon1, 500), d1.epsilon1, 500]);
+    cases.push(["D1 ε2", close(d1.epsilon2, -300), d1.epsilon2, -300]);
     cases.push(["D1 σ1", close(d1.sigma1, 90.67), d1.sigma1, 90.67]);
+    cases.push(["D1 σ2", close(d1.sigma2, -37.33), d1.sigma2, -37.33]);
+
+    const diagram = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const diagramLabels = () => [...diagram.querySelectorAll("text")].map(node => node.textContent);
+    const rectangularTitle = "Rectangular Rosette Gauge Directions";
+    const rectangularReadings = drawRosette(diagram, "rectangular", { a: 1, b: 2, c: 3 });
+    const rectangularText = diagramLabels();
+    cases.push(["Rectangular rosette rendering", diagram.getAttribute("aria-label").includes(rectangularTitle) && ["Gauge A · 0°", "Gauge B · 45°", "Gauge C · 90°", "+1.00 µε", "+2.00 µε", "+3.00 µε"].every(label => rectangularText.includes(label)) && rectangularReadings.e1 === 3 && rectangularReadings.e2 === 1, diagram.getAttribute("aria-label"), "correct layout, readings, and principal strains"]);
+    const deltaTitle = "Delta Rosette Gauge Directions";
+    const deltaReadings = drawRosette(diagram, "delta", { a: 1, b: 2, c: 3 });
+    const deltaText = diagramLabels();
+    cases.push(["Delta rosette rendering", diagram.getAttribute("aria-label").includes(deltaTitle) && ["Gauge A · 0°", "Gauge B · 60°", "Gauge C · 120°", "+1.00 µε", "+2.00 µε", "+3.00 µε"].every(label => deltaText.includes(label)) && deltaReadings.type === "delta", diagram.getAttribute("aria-label"), "correct layout and live readings"]);
 
     let failed = 0;
     document.getElementById("results").innerHTML = "<table border='1' cellpadding='6'><tr><th>Case</th><th>Result</th><th>Actual</th><th>Expected</th></tr>" + cases.map(([name, pass, actual, expected]) => {
